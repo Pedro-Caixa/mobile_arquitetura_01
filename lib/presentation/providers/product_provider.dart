@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:mobile_arquitetura_01/core/error/failures.dart';
 import 'package:mobile_arquitetura_01/domain/entities/product.dart';
 import 'package:mobile_arquitetura_01/domain/repositories/product_repository.dart';
 
+/// Estado da lista de produtos: carregamento, erro e dados.
 class ProductProvider extends ChangeNotifier {
   final ProductRepository repository;
 
@@ -24,7 +26,7 @@ class ProductProvider extends ChangeNotifier {
       _products = await repository.getProducts();
       _error = null;
     } catch (e) {
-      _error = e.toString();
+      _error = e is Failure ? e.message : 'Erro ao carregar produtos';
       _products = [];
     } finally {
       _isLoading = false;

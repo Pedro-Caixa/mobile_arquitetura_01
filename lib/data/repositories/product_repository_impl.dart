@@ -12,17 +12,26 @@ class ProductRepositoryImpl implements ProductRepository {
   @override
   Future<List<Product>> getProducts() async {
     try {
-      final products = await remoteDataSource.getProducts();
-      return products;
+      return await remoteDataSource.getProducts();
     } on ServerException catch (e) {
-      throw ServerFailure(
-        message: e.message,
-        statusCode: e.statusCode,
-      );
+      throw ServerFailure(message: e.message, statusCode: e.statusCode);
     } on NetworkException catch (e) {
       throw NetworkFailure(message: e.message);
     } catch (e) {
-      throw ParsingFailure(message: 'Error parsing products: ${e.toString()}');
+      throw ParsingFailure(message: 'Erro ao processar produtos: ${e.toString()}');
+    }
+  }
+
+  @override
+  Future<Product> getProductById(int id) async {
+    try {
+      return await remoteDataSource.getProductById(id);
+    } on ServerException catch (e) {
+      throw ServerFailure(message: e.message, statusCode: e.statusCode);
+    } on NetworkException catch (e) {
+      throw NetworkFailure(message: e.message);
+    } catch (e) {
+      throw ParsingFailure(message: 'Erro ao processar o produto: ${e.toString()}');
     }
   }
 }

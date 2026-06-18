@@ -28,3 +28,13 @@ class CacheException implements Exception {
   @override
   String toString() => 'CacheException: $message';
 }
+
+class AuthException implements Exception {
+  final String message;
+  final int? statusCode;
+
+  AuthException({required this.message, this.statusCode});
+
+  @override
+  String toString() => 'AuthException: $message (Status: $statusCode)';
+}

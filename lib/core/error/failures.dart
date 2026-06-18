@@ -24,3 +24,9 @@ class CacheFailure extends Failure {
 class ParsingFailure extends Failure {
   ParsingFailure({required super.message});
 }
+
+class AuthFailure extends Failure {
+  final int? statusCode;
+
+  AuthFailure({required super.message, this.statusCode});
+}
